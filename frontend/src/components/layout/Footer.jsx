@@ -107,9 +107,20 @@ export function Footer({ settings }) {
               <li className="flex items-start gap-2.5">
                 <Phone className="mt-0.5 h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
                 {phone?.is_verified && phone.value ? (
-                  <a href={`tel:${phone.value}`} className="text-slate-200 hover:text-white">
-                    {phone.value}
-                  </a>
+                  <span className="flex flex-wrap gap-x-1.5 text-slate-200">
+                    {phone.value.split('/').map((num, idx, arr) => {
+                      const trimmed = num.trim();
+                      const dial = trimmed.replace(/[^+\d]/g, '');
+                      return (
+                        <span key={trimmed} className="inline-flex items-center gap-1.5">
+                          <a href={`tel:${dial}`} className="hover:text-white">
+                            {trimmed}
+                          </a>
+                          {idx < arr.length - 1 && <span aria-hidden="true">/</span>}
+                        </span>
+                      );
+                    })}
+                  </span>
                 ) : (
                   <span className="text-slate-400">
                     Telephone: <em className="not-italic text-xs">[Pending verification]</em>

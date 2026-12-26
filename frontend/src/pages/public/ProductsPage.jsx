@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
@@ -6,36 +6,16 @@ import { Container } from '../../components/common/Container';
 import { Button } from '../../components/common/Button';
 import { Breadcrumbs } from '../../components/layout/Breadcrumbs';
 import { SearchBar } from '../../components/products/SearchBar';
-import { fetchCategories } from '../../services/categoryService';
-import { SRS_CATEGORIES_FALLBACK } from '../../utils/constants';
+import { STATIC_PRODUCT_LIST } from '../../data/siteConfig';
 
 /**
  * Simple, clean list of names (Blow Room, Carding, Drawing, Comber, Simplex, etc.)
- * sourced directly from the live Categories managed in /admin/categories.
+ * configured in frontend/src/data/siteConfig.js.
  */
 export function ProductsPage() {
-  const [categories, setCategories] = useState(SRS_CATEGORIES_FALLBACK);
-  const [loading, setLoading] = useState(true);
+  const categories = STATIC_PRODUCT_LIST;
+  const loading = false;
   const [search, setSearch] = useState('');
-
-  useEffect(() => {
-    let active = true;
-    fetchCategories()
-      .then((data) => {
-        if (active && Array.isArray(data) && data.length > 0) {
-          setCategories(data);
-        }
-      })
-      .catch(() => {
-        // Fallback to SRS Section 3.1 list if API is unreachable.
-      })
-      .finally(() => {
-        if (active) setLoading(false);
-      });
-    return () => {
-      active = false;
-    };
-  }, []);
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();

@@ -4,10 +4,12 @@ import { VERIFIED_COMPANY } from '../../utils/constants';
  * Official Dramps Texspare Mfg Co. logo mark.
  */
 export function BrandLogo({ inverted = false }) {
+  const logoSrc = `${import.meta.env.BASE_URL}logo/dramps-logo.jpg`;
+
   return (
     <span className="inline-flex items-center gap-3">
       <img
-        src="/logo/dramps-logo.jpg"
+        src={logoSrc}
         alt="Dramps Texspare Mfg Co. logo"
         className={`h-11 w-11 shrink-0 rounded-full bg-white object-cover ${
           inverted ? 'ring-2 ring-gold/60' : 'ring-1 ring-slate-200'

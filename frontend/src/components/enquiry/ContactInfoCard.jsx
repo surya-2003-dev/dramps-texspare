@@ -32,9 +32,20 @@ export function ContactInfoCard({ settings }) {
             <dt className="text-xs font-semibold uppercase tracking-wider text-steel">Telephone</dt>
             <dd className="mt-0.5">
               {phone?.is_verified && phone.value ? (
-                <a href={`tel:${phone.value}`} className="font-medium text-navy hover:text-steel">
-                  {phone.value}
-                </a>
+                <span className="flex flex-wrap gap-x-1.5 font-medium text-navy">
+                  {phone.value.split('/').map((num, idx, arr) => {
+                    const trimmed = num.trim();
+                    const dial = trimmed.replace(/[^+\d]/g, '');
+                    return (
+                      <span key={trimmed} className="inline-flex items-center gap-1.5">
+                        <a href={`tel:${dial}`} className="hover:text-steel">
+                          {trimmed}
+                        </a>
+                        {idx < arr.length - 1 && <span aria-hidden="true">/</span>}
+                      </span>
+                    );
+                  })}
+                </span>
               ) : (
                 <span className="text-ink-muted">[Configuration placeholder — pending verification]</span>
               )}
