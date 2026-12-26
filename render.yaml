@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: dramps-texspare-api
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -m app.utils.seed && gunicorn -w 2 -b 0.0.0.0:$PORT run:app
+    healthCheckPath: /api/health
+    envVars:
+      - key: FLASK_ENV
+        value: production
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        value: sqlite:////var/data/dramps_texspare.db
+      - key: UPLOAD_FOLDER
+        value: /var/data/uploads
+      - key: SITE_URL
+        value: https://YOUR-VERCEL-APP.vercel.app
+    disk:
+      name: dramps-data
+      mountPath: /var/data
+      sizeGB: 1
