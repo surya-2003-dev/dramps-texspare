@@ -2,19 +2,19 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://YOUR-RENDER-SERVICE.onrender.com/api/:path*"
+      "destination": "https://dramps-texspare.onrender.com/api/:path*"
     },
     {
       "source": "/uploads/:path*",
-      "destination": "https://YOUR-RENDER-SERVICE.onrender.com/uploads/:path*"
+      "destination": "https://dramps-texspare.onrender.com/uploads/:path*"
     },
     {
       "source": "/robots.txt",
-      "destination": "https://YOUR-RENDER-SERVICE.onrender.com/robots.txt"
+      "destination": "https://dramps-texspare.onrender.com/robots.txt"
     },
     {
       "source": "/sitemap.xml",
-      "destination": "https://YOUR-RENDER-SERVICE.onrender.com/sitemap.xml"
+      "destination": "https://dramps-texspare.onrender.com/sitemap.xml"
     },
     {
       "source": "/((?!assets/|logo/).*)",
