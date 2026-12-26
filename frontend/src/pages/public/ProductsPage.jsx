@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
@@ -7,15 +7,32 @@ import { Button } from '../../components/common/Button';
 import { Breadcrumbs } from '../../components/layout/Breadcrumbs';
 import { SearchBar } from '../../components/products/SearchBar';
 import { STATIC_PRODUCT_LIST } from '../../data/siteConfig';
+import { fetchCategories } from '../../services/categoryService';
 
 /**
- * Simple, clean list of names (Blow Room, Carding, Drawing, Comber, Simplex, etc.)
- * configured in frontend/src/data/siteConfig.js.
+ * Simple, clean list of names (Blow Room, Carding, Drawing, Comber, Simplex, etc.).
+ * Shows static verified list immediately, then syncs live from Flask /api/categories.
  */
 export function ProductsPage() {
-  const categories = STATIC_PRODUCT_LIST;
+  const [categories, setCategories] = useState(STATIC_PRODUCT_LIST);
   const loading = false;
   const [search, setSearch] = useState('');
+
+  useEffect(() => {
+    let active = true;
+    fetchCategories()
+      .then((data) => {
+        if (active && Array.isArray(data) && data.length > 0) {
+          setCategories(data);
+        }
+      })
+      .catch(() => {
+        // Keep static verified list if backend is offline.
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();

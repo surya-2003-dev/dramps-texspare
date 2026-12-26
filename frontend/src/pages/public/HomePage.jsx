@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useOutletContext } from 'react-router-dom';
 import { HeroSection } from '../../components/home/HeroSection';
@@ -6,12 +7,29 @@ import { CategoryGrid } from '../../components/home/CategoryGrid';
 import { WhyChooseUs } from '../../components/home/WhyChooseUs';
 import { EnquiryCTA } from '../../components/home/EnquiryCTA';
 import { STATIC_PRODUCT_LIST } from '../../data/siteConfig';
+import { fetchCategories } from '../../services/categoryService';
 import { VERIFIED_COMPANY } from '../../utils/constants';
 
 export function HomePage() {
   const { settings } = useOutletContext() || {};
-  const categories = STATIC_PRODUCT_LIST;
+  const [categories, setCategories] = useState(STATIC_PRODUCT_LIST);
   const categoriesLoading = false;
+
+  useEffect(() => {
+    let active = true;
+    fetchCategories()
+      .then((data) => {
+        if (active && Array.isArray(data) && data.length > 0) {
+          setCategories(data);
+        }
+      })
+      .catch(() => {
+        // Keep static verified list if backend is offline.
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   // Verified-only JSON-LD structured data (NFR-06).
   const organizationSchema = {

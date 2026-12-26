@@ -28,9 +28,9 @@ INITIAL_SETTINGS = [
     ("company_name", "Dramps Texspare Mfg Co.", True),
     ("business_type", "Textile machinery spares and industrial supplies", True),
     ("address", "771 Choodikotta, Mahe – 673310, Kerala, India", True),
-    ("phone", None, False),
-    ("whatsapp_number", None, False),
-    ("email", None, False),
+    ("phone", "+91 94000 93116 / +91 97475 93116", True),
+    ("whatsapp_number", "919400093116", True),
+    ("email", "anildramps1969@gmail.com", True),
     ("map_embed_url", None, False),
     (
         "whatsapp_default_message",
