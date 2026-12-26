@@ -89,5 +89,10 @@ def create_app(config_class=Config) -> Flask:
 
     with app.app_context():
         db.create_all()
+        if not app.config.get("TESTING"):
+            # Automatically seed verified categories, settings & env-var admin (idempotent).
+            from app.utils.seed import seed_database
+
+            seed_database()
 
     return app
