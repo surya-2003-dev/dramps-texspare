@@ -7,7 +7,8 @@ Important:
 
 from app import create_app
 from app.extensions import db
-from app.models import Category, SiteSetting
+from app.models import Admin, Category, SiteSetting
+import os
 
 # Exact initial categories from SRS Section 3.1.
 INITIAL_CATEGORIES = [
@@ -65,6 +66,18 @@ def seed_database() -> None:
         if not existing:
             db.session.add(SiteSetting(key=key, value=value, is_verified=is_verified))
             created_settings += 1
+
+    # Optional: create/update admin account from Render/host env vars (no Shell needed).
+    admin_user = (os.getenv("ADMIN_USERNAME") or "").strip()
+    admin_pass = os.getenv("ADMIN_PASSWORD") or ""
+    if len(admin_user) >= 3 and len(admin_pass) >= 8:
+        existing_admin = Admin.query.filter_by(username=admin_user).first()
+        if existing_admin:
+            existing_admin.set_password(admin_pass)
+        else:
+            new_admin = Admin(username=admin_user)
+            new_admin.set_password(admin_pass)
+            db.session.add(new_admin)
 
     db.session.commit()
     print(
