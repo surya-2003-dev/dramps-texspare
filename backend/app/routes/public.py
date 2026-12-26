@@ -25,6 +25,11 @@ PUBLIC_SETTING_KEYS = (
 )
 
 
+@public_bp.route("/", methods=["GET", "HEAD"])
+def root_status():
+    return jsonify({"status": "ok", "service": "dramps-texspare-api"}), 200
+
+
 @public_bp.route("/api/health", methods=["GET"])
 def health_check():
     return jsonify({"status": "ok", "service": "dramps-texspare-api"}), 200
