@@ -22,6 +22,9 @@ class Config:
     SESSION_COOKIE_SAMESITE = "Lax"
     SESSION_COOKIE_SECURE = ENV == "production"
     WTF_CSRF_TIME_LIMIT = 3600
+    # Allow CSRF validation through Vercel -> Render HTTPS reverse proxy
+    # (Referer host is the Vercel domain while Flask sees the Render host).
+    WTF_CSRF_SSL_STRICT = False
 
     # Uploads
     UPLOAD_FOLDER = str((BASE_DIR / os.getenv("UPLOAD_FOLDER", "uploads")).resolve())
